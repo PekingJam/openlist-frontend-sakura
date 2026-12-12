@@ -31,6 +31,7 @@ import {
   r,
 } from "~/utils"
 import { applyCustomize } from "~/utils/customize"
+import { syncThemeColor } from "~/utils/theme-color"
 import { MustUser, UserOrGuest } from "./MustUser"
 import "./index.css"
 import { globalStyles } from "./theme"
@@ -144,6 +145,13 @@ const App: Component = () => {
     if (initialized() === false && !pathname().startsWith("/@init")) {
       to("/@init", true)
     }
+  })
+
+  // 状态栏（Android Chrome 地址栏 / iOS 独立模式）跟随页面配色，而不是 index.html 里写死的黑色
+  createEffect(() => {
+    colorMode()
+    pathname()
+    syncThemeColor()
   })
 
   // 媒体库关闭时，/@media/* 等同于不存在（设置入口在后台管理内）
