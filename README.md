@@ -6,6 +6,8 @@
 [![NPM Downloads](https://img.shields.io/npm/dw/%40openlist-frontend%2Fopenlist-frontend)](https://www.npmjs.com/package/@openlist-frontend/openlist-frontend)
 [![NPM Last Update](https://img.shields.io/npm/last-update/%40openlist-frontend%2Fopenlist-frontend)](https://www.npmjs.com/package/@openlist-frontend/openlist-frontend)
 
+> 本仓库是面向移动端的定制分支：编辑器支持查找/替换、格式化、YAML 语法检查，文件列表支持长按菜单。改动与构建/发布说明见 [CUSTOM.md](./CUSTOM.md)。
+
 ## BUILD
 
 You can use [the build script](./build.sh).
