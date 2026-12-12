@@ -113,6 +113,21 @@ export default defineConfig({
         changeOrigin: true,
         // rewrite: (path) => path.replace(/^\/api/, ""),
       },
+      // 文件内容/下载/直链：预览和在线编辑都要走这些路径，
+      // 不代理的话会被 vite 的 SPA fallback 换成 index.html。
+      // 注意必须带 "^/p/" 这种锚定写法：写成 "/s" 会把 /src/... 一起代理走。
+      "^/p/": {
+        target: process.env.DEV_PROXY_TARGET || "http://localhost:5244",
+        changeOrigin: true,
+      },
+      "^/d/": {
+        target: process.env.DEV_PROXY_TARGET || "http://localhost:5244",
+        changeOrigin: true,
+      },
+      "^/s/": {
+        target: process.env.DEV_PROXY_TARGET || "http://localhost:5244",
+        changeOrigin: true,
+      },
     },
   },
 })

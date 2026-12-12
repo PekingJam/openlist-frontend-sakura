@@ -1,5 +1,13 @@
 import { HStack, VStack, Text } from "@hope-ui/solid"
-import { batch, createEffect, createSignal, For, Show, onMount } from "solid-js"
+import {
+  batch,
+  createEffect,
+  createSignal,
+  For,
+  Show,
+  onCleanup,
+  onMount,
+} from "solid-js"
 import { useT, useRouter } from "~/hooks"
 import {
   allChecked,
@@ -16,6 +24,7 @@ import { OrderBy } from "~/store"
 import { Col, cols, ListItem } from "./ListItem"
 import { ItemCheckbox, useSelectWithMouse } from "./helper"
 import { bus } from "~/utils"
+import { attachLongPressMenu } from "~/utils/longPress"
 
 export interface SortState {
   orderBy: string
@@ -127,9 +136,15 @@ const ListLayout = () => {
 
   const [initialOrder, setInitialOrder] = createSignal<OrderBy>()
   const [initialReverse, setInitialReverse] = createSignal(false)
+  let container: HTMLDivElement | undefined
 
   const { registerSelectContainer, captureContentMenu } = useSelectWithMouse()
   registerSelectContainer()
+
+  // 触屏端：长按文件项打开右键菜单（桌面端的 onContextMenu 在手机上不可达）
+  onMount(() => {
+    if (container) onCleanup(attachLongPressMenu(container))
+  })
 
   onMount(() => {
     const saved = loadSortState(pathname())
@@ -154,6 +169,7 @@ const ListLayout = () => {
 
   return (
     <VStack
+      ref={container!}
       onDragOver={onDragOver}
       oncapture:contextmenu={captureContentMenu}
       class="list viselect-container"

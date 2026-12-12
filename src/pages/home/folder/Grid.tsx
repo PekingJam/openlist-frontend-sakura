@@ -1,14 +1,19 @@
 import { Box, Grid, Text } from "@hope-ui/solid"
-import { For, Show } from "solid-js"
+import { For, Show, onCleanup, onMount } from "solid-js"
 import { GridItem } from "./GridItem"
 import "lightgallery/css/lightgallery-bundle.css"
 import { smartCountMsg, local, objStore } from "~/store"
 import { useSelectWithMouse } from "./helper"
+import { attachLongPressMenu } from "~/utils/longPress"
 
 const GridLayout = () => {
   const { isMouseSupported, registerSelectContainer, captureContentMenu } =
     useSelectWithMouse()
   registerSelectContainer()
+  let container: HTMLDivElement | undefined
+  onMount(() => {
+    if (container) onCleanup(attachLongPressMenu(container))
+  })
   return (
     <>
       <Show when={local["show_count_msg"] === "visible"}>
@@ -19,6 +24,7 @@ const GridLayout = () => {
         </Box>
       </Show>
       <Grid
+        ref={container!}
         oncapture:contextmenu={captureContentMenu}
         class="viselect-container"
         w="$full"

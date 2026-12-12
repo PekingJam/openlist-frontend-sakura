@@ -189,6 +189,13 @@ const previews: Preview[] = [
   },
 ]
 
+const MARKDOWN_EXTS = ["md", "markdown", "mdown", "mkd"]
+
+const isMarkdownFile = (name: string) => {
+  const ext = name.split(".").pop()?.toLowerCase() ?? ""
+  return MARKDOWN_EXTS.includes(ext)
+}
+
 export const getPreviews = (
   file: Obj & { provider: string },
 ): PreviewComponent[] => {
@@ -286,5 +293,15 @@ export const getPreviews = (
     // Add "Download" as the last fallback option in the high-priority list.
     res.push(downloadComponent)
   }
-  return res.concat(subsequent)
+  // 非 markdown 的纯文本（json/yaml/conf…）默认直接进文本编辑器：
+  // 先渲染成 Markdown 再手动切换，在手机上尤其别扭。
+  let ordered = res.concat(subsequent)
+  if (file.type === ObjType.TEXT && !isMarkdownFile(file.name)) {
+    const editorIndex = ordered.findIndex((p) => p.key === "text_editor")
+    if (editorIndex > 0) {
+      const [editorPreview] = ordered.splice(editorIndex, 1)
+      ordered = [editorPreview, ...ordered]
+    }
+  }
+  return ordered
 }

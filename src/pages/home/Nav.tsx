@@ -6,7 +6,7 @@ import {
   BreadcrumbSeparator,
 } from "@hope-ui/solid"
 import { Link } from "@solidjs/router"
-import { createMemo, For, Show } from "solid-js"
+import { createEffect, createMemo, For, on, Show } from "solid-js"
 import { usePath, useRouter, useT } from "~/hooks"
 import { getSetting, local } from "~/store"
 import { encodePath, hoverColor, joinBase } from "~/utils"
@@ -23,6 +23,16 @@ export const Nav = () => {
   })
   const t = useT()
   const { setPathAs } = usePath()
+
+  // 手机上长路径默认只显示开头，切目录后把当前层级滚到可见处
+  let navEl: HTMLElement | undefined
+  createEffect(
+    on(pathname, () => {
+      requestAnimationFrame(() => {
+        if (navEl) navEl.scrollLeft = navEl.scrollWidth
+      })
+    }),
+  )
 
   const stickyProps = createMemo<BreadcrumbProps>(() => {
     const mask: BreadcrumbProps = {
@@ -55,7 +65,13 @@ export const Nav = () => {
   })
 
   return (
-    <Breadcrumb {...stickyProps} background="$background" class="nav" w="$full">
+    <Breadcrumb
+      ref={navEl!}
+      {...stickyProps}
+      background="$background"
+      class="nav"
+      w="$full"
+    >
       <For each={paths()}>
         {(name, i) => {
           const isLast = createMemo(() => i() === paths().length - 1)

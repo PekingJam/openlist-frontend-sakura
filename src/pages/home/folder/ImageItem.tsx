@@ -8,6 +8,7 @@ import { checkboxOpen, getMainColor, selectAll, selectIndex } from "~/store"
 import { ObjType, StoreObj } from "~/types"
 import { bus } from "~/utils"
 import { getIconByObj } from "~/utils/icon"
+import { longPressSuppressed } from "~/utils/longPress"
 import { ItemCheckbox, useSelectWithMouse } from "./helper"
 
 export const ImageItem = (props: { obj: StoreObj; index: number }) => {
@@ -92,6 +93,7 @@ export const ImageItem = (props: { obj: StoreObj; index: number }) => {
               selectIndex(props.index, true, true)
             }}
             on:click={(e: MouseEvent) => {
+              if (longPressSuppressed()) return
               if (openWithDoubleClick()) return
               if (e.ctrlKey || e.metaKey || e.shiftKey) return
               if (!restoreSelectionCache()) return

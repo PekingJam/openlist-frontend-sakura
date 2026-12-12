@@ -73,13 +73,19 @@ export const initialLocalSettings = [
   },
   {
     key: "editor_word_wrap",
-    default: "false",
+    default: isMobile ? "true" : "false",
     type: "select",
     options: ["false", "true"],
   },
   {
     key: "editor_minimap",
-    default: "true",
+    default: isMobile ? "false" : "true",
+    type: "select",
+    options: ["false", "true"],
+  },
+  {
+    key: "editor_format_on_save",
+    default: "false",
     type: "select",
     options: ["false", "true"],
   },

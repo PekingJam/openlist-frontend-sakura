@@ -53,3 +53,53 @@
 .hope-notification__list {
   width: unset;
 }
+
+/* ---------------- 移动端 / 触屏优化 ---------------- */
+
+@media (max-width: 640px) {
+  /* 文件项：长按由脚本接管，避免触发系统的文字选择/图片菜单 */
+  .viselect-container .viselect-item {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* 长按菜单：条目加高，避免误触；过高时内部滚动 */
+  .solid-contextmenu {
+    min-width: 220px;
+    max-width: calc(100vw - 24px);
+    max-height: 72vh;
+    overflow-y: auto;
+    font-size: 15px;
+  }
+  .solid-contextmenu__item__content {
+    padding: 12px 16px;
+  }
+
+  /* 路径导航：单行横向滚动，不换行挤占正文高度 */
+  .nav {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-item {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .nav-link {
+    word-break: keep-all !important;
+  }
+
+  /* 编辑器查找框：16px 起，避免 iOS 聚焦时自动放大页面 */
+  .editor-find input {
+    font-size: 16px !important;
+  }
+}
+
+/* 底部浮层避开 iPhone 底部手势区 */
+.editor-problems {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

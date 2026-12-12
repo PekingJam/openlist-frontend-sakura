@@ -1,4 +1,4 @@
-{
+﻿{
   "refresh": "Refresh",
   "add": "Add",
   "edit": "Edit",
@@ -39,5 +39,8 @@
   "invalid_filename_chars": "Filename cannot contain: / \\ ? < > * : | \"",
   "invalid_regex": "Invalid regular expression",
   "name": "Name",
-  "go_to_storages": "Go to Storages"
+  "go_to_storages": "Go to Storages",
+  "on": "On",
+  "off": "Off",
+  "encoding": "Encoding"
 }

@@ -31,6 +31,7 @@ import {
   nearlyFull,
 } from "~/utils"
 import { getIconByObj } from "~/utils/icon"
+import { longPressSuppressed } from "~/utils/longPress"
 import { ItemCheckbox, useSelectWithMouse } from "./helper"
 
 export interface Col {
@@ -90,6 +91,7 @@ export const ListItem = (props: { obj: StoreObj; index: number }) => {
         }}
         on:click={(e: MouseEvent) => {
           e.preventDefault()
+          if (longPressSuppressed()) return
           if (openWithDoubleClick()) return
           if (e.ctrlKey || e.metaKey || e.shiftKey) return
           if (!restoreSelectionCache()) return
@@ -135,6 +137,7 @@ export const ListItem = (props: { obj: StoreObj; index: number }) => {
             cursor={props.obj.type !== ObjType.IMAGE ? "inherit" : "pointer"}
             on:click={(e: MouseEvent) => {
               if (props.obj.type !== ObjType.IMAGE) return
+              if (longPressSuppressed()) return
               if (e.ctrlKey || e.metaKey || e.shiftKey) return
               if (!restoreSelectionCache()) return
               bus.emit("gallery", props.obj.name)

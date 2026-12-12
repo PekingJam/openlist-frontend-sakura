@@ -1,14 +1,16 @@
 import { Box, Flex, Grid, Heading, Text, VStack } from "@hope-ui/solid"
-import { For, Show, createMemo } from "solid-js"
+import { For, Show, createMemo, onCleanup, onMount } from "solid-js"
 import { ImageItem } from "./ImageItem"
 import { smartCountMsg, local, objStore } from "~/store"
 import { GridItem } from "./GridItem"
 import { ObjType, StoreObj } from "~/types"
 import { useT } from "~/hooks"
 import { useSelectWithMouse } from "./helper"
+import { attachLongPressMenu } from "~/utils/longPress"
 
 const ImageLayout = (props: { images: StoreObj[] }) => {
   const t = useT()
+  let container: HTMLDivElement | undefined
   const folders = createMemo(() => (
     <Grid
       w="$full"
@@ -26,8 +28,12 @@ const ImageLayout = (props: { images: StoreObj[] }) => {
   const { isMouseSupported, registerSelectContainer, captureContentMenu } =
     useSelectWithMouse()
   registerSelectContainer()
+  onMount(() => {
+    if (container) onCleanup(attachLongPressMenu(container))
+  })
   return (
     <VStack
+      ref={container!}
       oncapture:contextmenu={captureContentMenu}
       class="viselect-container"
       spacing="$2"
